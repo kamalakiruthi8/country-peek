@@ -1,44 +1,32 @@
 import { Link } from 'react-router-dom'
-import '../styles/App.css'
 
 function CountryCard({ country }) {
-  const {
-    name,
-    flags,
-    population,
-    region,
-    capital,
-    cca3,
-  } = country
-
   return (
     <Link
-      to={`/country/${cca3}`}
-      className="card"
+      to={`/country/${country.cca3}`}
+      className="country-card"
     >
       <img
-        src={flags.svg}
-        alt={name.common}
-        className="card__flag"
+        src={country.flags.svg}
+        alt={country.name.common}
       />
 
-      <div className="card__body">
-        <h3 className="card__name">
-          {name.common}
-        </h3>
+      <div className="country-card__content">
+        <h2>{country.name.common}</h2>
 
         <p>
-          <span>Population:</span>{' '}
-          {population.toLocaleString()}
+          <strong>Population:</strong>{' '}
+          {country.population.toLocaleString()}
         </p>
 
         <p>
-          <span>Region:</span> {region}
+          <strong>Region:</strong>{' '}
+          {country.region}
         </p>
 
         <p>
-          <span>Capital:</span>{' '}
-          {capital?.[0] ?? 'N/A'}
+          <strong>Capital:</strong>{' '}
+          {country.capital?.[0]}
         </p>
       </div>
     </Link>

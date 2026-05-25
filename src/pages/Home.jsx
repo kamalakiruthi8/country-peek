@@ -58,20 +58,24 @@ function Home() {
   }, [query])
 
   return (
-    <div className="home">
+    <div className="app">
+      <h1 className="app-title">
+        CountryPeek
+      </h1>
+
       <SearchBar
         query={query}
         onQueryChange={setQuery}
       />
 
       {loading && (
-        <p className="home__status">
+        <p className="page-status">
           Loading...
         </p>
       )}
 
       {error && (
-        <p className="home__status home__status--error">
+        <p className="page-status page-status--error">
           {error}
         </p>
       )}
@@ -79,7 +83,7 @@ function Home() {
       {!loading &&
         !error &&
         countries.length > 0 && (
-          <div className="cards-grid">
+          <div className="country-grid">
             {countries.map((country) => (
               <CountryCard
                 key={country.cca3}
@@ -93,7 +97,7 @@ function Home() {
         !error &&
         countries.length === 0 &&
         !query && (
-          <p className="home__status">
+          <p className="page-status">
             Start searching to explore
             countries.
           </p>
